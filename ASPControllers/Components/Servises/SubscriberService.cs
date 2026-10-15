@@ -76,7 +76,7 @@ namespace ASPControllers.Components.Servises
 
         public IEnumerable<ResponseSubscriberDTO> GetAll()
         {
-            _logger.LogInformation("Subscribers collection received");
+            _logger.LogDebug("Subscribers collection received");
 
             return subscribers.Select(s => MapToDto(s));
         }
@@ -86,12 +86,12 @@ namespace ASPControllers.Components.Servises
             var entity = subscribers.FirstOrDefault(x => x.Id == id);
             if (entity == null)
             {
-                _logger.LogWarning("Cannot update subscriber { SubscriberId}: not found", id);
+                _logger.LogWarning("Subscriber {SubscriberId} not found", id);
 
                 throw new KeyNotFoundException($"Subscriber {id} not found");
             }
 
-            _logger.LogInformation(
+            _logger.LogDebug(
                 "Subscriber {SubscriberId} received",
                 entity.Id);
 

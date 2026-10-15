@@ -20,7 +20,7 @@ namespace ASPControllers.Components.Controllers
         [HttpGet]
         public ActionResult<IEnumerable<ResponseSubscriberDTO>> GetAll()
         {
-            _logger.LogInformation("GET /Subscriber");
+            _logger.LogDebug("GET /Subscriber");
 
             var subscribers = _subscriberService.GetAll();
 
@@ -30,7 +30,7 @@ namespace ASPControllers.Components.Controllers
         [HttpGet("{id}")]
         public ActionResult<ResponseSubscriberDTO> GetById(Guid id)
         {
-            _logger.LogInformation("GET /Subscriber/{SubscriberId}", id);
+            _logger.LogDebug("GET /Subscriber/{SubscriberId}", id);
 
             var subscriber = _subscriberService.GetById(id);
 
