@@ -5,8 +5,14 @@ namespace ASPControllers.Components.Servises
 {
     public class SubscriberService : ISubscriberService
     {
-        // Эта коллекция - заглушка вместо БД контекста. ПотокоНЕбезопасно!
+        // Эта коллекция - заглушка вместо БД контекста
         private readonly List<SubscriberEntity> subscribers = new();
+        private readonly ILogger<SubscriberService> _logger;
+
+        public SubscriberService(ILogger<SubscriberService> logger)
+        {
+            _logger = logger;
+        }
 
         public ResponseSubscriberDTO Create(CreateSubscriberDTO dto)
         {
@@ -21,6 +27,12 @@ namespace ASPControllers.Components.Servises
             };
 
             subscribers.Add(entity);
+
+            _logger.LogInformation(
+                "Subscriber {SubscriberId} created with name {SubscriberName}",
+                entity.Id,
+                entity.Name);
+
             return MapToDto(entity);
         }
 
@@ -29,14 +41,20 @@ namespace ASPControllers.Components.Servises
             var entity = subscribers.FirstOrDefault(x => x.Id == id);
             if (entity == null)
             {
+                _logger.LogWarning("Cannot update subscriber {SubscriberId}: not found", id);
+
                 // Тут и далее используем стандартные исключения, в 5-й главе разберем глобальную обработку исключений
-                throw new KeyNotFoundException($"Subscriber with id {id} has not found");
+                throw new KeyNotFoundException($"Subscriber {id} found");
             }
             var updateTime = DateTime.UtcNow;
 
             entity.Name = dto.Name;
             entity.PhoneNumber = dto.PhoneNumber;
             entity.LastUpdate = updateTime;
+
+            _logger.LogInformation(
+                "Subscriber {SubscriberId} updated",
+                entity.Id);
         }
 
         public void Delete(Guid id)
@@ -44,14 +62,22 @@ namespace ASPControllers.Components.Servises
             var entity = subscribers.FirstOrDefault(x => x.Id == id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"Subscriber with id {id} has not found");
+                _logger.LogWarning("Cannot delete subscriber {SubscriberId}: not found", id);
+
+                throw new KeyNotFoundException($"Subscriber {id} not found");
             }
 
             subscribers.Remove(entity);
+
+            _logger.LogInformation(
+                "Subscriber {SubscriberId} deleted",
+                entity.Id);
         }
 
         public IEnumerable<ResponseSubscriberDTO> GetAll()
         {
+            _logger.LogInformation("Subscribers collection received");
+
             return subscribers.Select(s => MapToDto(s));
         }
 
@@ -60,8 +86,14 @@ namespace ASPControllers.Components.Servises
             var entity = subscribers.FirstOrDefault(x => x.Id == id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"Subscriber with id {id} has not found");
+                _logger.LogWarning("Cannot update subscriber { SubscriberId}: not found", id);
+
+                throw new KeyNotFoundException($"Subscriber {id} not found");
             }
+
+            _logger.LogInformation(
+                "Subscriber {SubscriberId} received",
+                entity.Id);
 
             return MapToDto(entity);
         }
