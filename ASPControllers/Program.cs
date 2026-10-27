@@ -1,3 +1,4 @@
+using ASPControllers.Components.Middlewares;
 using ASPControllers.Components.Servises;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +10,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<ISubscriberService, SubscriberService>();
 
 var app = builder.Build();
+
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
