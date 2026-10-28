@@ -1,5 +1,6 @@
 ﻿using ASPControllers.Components.DTOs;
 using ASPControllers.Components.Entities;
+using System.ComponentModel.DataAnnotations;
 
 namespace ASPControllers.Components.Servises
 {
@@ -16,6 +17,14 @@ namespace ASPControllers.Components.Servises
 
         public ResponseSubscriberDTO Create(CreateSubscriberDTO dto)
         {
+            _logger.LogTrace("Create started: name={Name}", dto.Name);
+
+            if (string.IsNullOrWhiteSpace(dto.Name))
+            {
+                _logger.LogTrace("Validation failed: Name is empty");
+                throw new ValidationException("Name is empty");
+            }
+
             Guid subscriberId = Guid.NewGuid();
 
             var entity = new SubscriberEntity()
