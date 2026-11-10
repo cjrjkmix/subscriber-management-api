@@ -1,6 +1,6 @@
 ﻿using ASPControllers.Components.DTOs;
 using ASPControllers.Components.Entities;
-using System.ComponentModel.DataAnnotations;
+using ASPControllers.Components.Exceptions;
 
 namespace ASPControllers.Components.Servises
 {
@@ -22,7 +22,7 @@ namespace ASPControllers.Components.Servises
             if (string.IsNullOrWhiteSpace(dto.Name))
             {
                 _logger.LogTrace("Validation failed: Name is empty");
-                throw new ValidationException("Name is empty");
+                throw new SubscriberValidationException("Name is empty");
             }
 
             Guid subscriberId = Guid.NewGuid();
@@ -52,8 +52,7 @@ namespace ASPControllers.Components.Servises
             {
                 _logger.LogWarning("Cannot update subscriber {SubscriberId}: not found", id);
 
-                // Тут и далее используем стандартные исключения, в 5-й главе разберем глобальную обработку исключений
-                throw new KeyNotFoundException($"Subscriber {id} found");
+                throw new NotFoundException($"Subscriber {id} not found");
             }
             var updateTime = DateTime.UtcNow;
 
@@ -73,7 +72,7 @@ namespace ASPControllers.Components.Servises
             {
                 _logger.LogWarning("Cannot delete subscriber {SubscriberId}: not found", id);
 
-                throw new KeyNotFoundException($"Subscriber {id} not found");
+                throw new NotFoundException($"Subscriber {id} not found");
             }
 
             subscribers.Remove(entity);
@@ -97,7 +96,7 @@ namespace ASPControllers.Components.Servises
             {
                 _logger.LogWarning("Subscriber {SubscriberId} not found", id);
 
-                throw new KeyNotFoundException($"Subscriber {id} not found");
+                throw new NotFoundException($"Subscriber {id} not found");
             }
 
             _logger.LogDebug(
