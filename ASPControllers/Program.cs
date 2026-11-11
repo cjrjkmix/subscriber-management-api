@@ -1,8 +1,15 @@
 using ASPControllers.Components.ExceptionHandling;
 using ASPControllers.Components.Middlewares;
 using ASPControllers.Components.Servises;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, services, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .ReadFrom.Services(services)
+    .Enrich.FromLogContext()
+);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
