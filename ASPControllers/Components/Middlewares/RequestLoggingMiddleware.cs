@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace ASPControllers.Components.Middlewares
+namespace SubscriberApi.Components.Middlewares
 {
     public class RequestLoggingMiddleware
     {

@@ -1,8 +1,9 @@
-﻿using ASPControllers.Components.DTOs;
-using ASPControllers.Components.Entities;
-using ASPControllers.Components.Exceptions;
+﻿using SubscriberApi.Components.DTOs;
+using SubscriberApi.Components.Entities;
+using SubscriberApi.Components.Exceptions;
+using SubscriberApi.Web.Components.Services;
 
-namespace ASPControllers.Components.Servises
+namespace SubscriberApi.Components.Services
 {
     public class SubscriberService : ISubscriberService
     {

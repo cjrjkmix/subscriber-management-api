@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ASPControllers.Components.DTOs
+namespace SubscriberApi.Components.DTOs
 {
     public class UpdateSubscriberDTO
     {

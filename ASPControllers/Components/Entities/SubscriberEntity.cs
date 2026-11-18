@@ -1,4 +1,4 @@
-﻿namespace ASPControllers.Components.Entities
+﻿namespace SubscriberApi.Components.Entities
 {
     public class SubscriberEntity
     {

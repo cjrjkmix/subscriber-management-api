@@ -1,8 +1,8 @@
-﻿using ASPControllers.Components.Exceptions;
+﻿using SubscriberApi.Components.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ASPControllers.Components.ExceptionHandling
+namespace SubscriberApi.Components.ExceptionHandling
 {
     public class GlobalExceptionHandler : IExceptionHandler
     {

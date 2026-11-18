@@ -1,7 +1,8 @@
-using ASPControllers.Components.ExceptionHandling;
-using ASPControllers.Components.Middlewares;
-using ASPControllers.Components.Servises;
+using SubscriberApi.Components.ExceptionHandling;
+using SubscriberApi.Components.Middlewares;
+using SubscriberApi.Components.Services;
 using Serilog;
+using SubscriberApi.Web.Components.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

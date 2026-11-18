@@ -1,4 +1,4 @@
-﻿namespace ASPControllers.Components.DTOs
+﻿namespace SubscriberApi.Components.DTOs
 {
     public class ResponseSubscriberDTO
     {
