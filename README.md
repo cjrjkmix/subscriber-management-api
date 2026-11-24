@@ -18,7 +18,7 @@ Project is expanding.
 
 ```bash
 git clone https://github.com/your-username/your-repo.git
-cd your-repo/ASPControllers
+cd your-repo/SubscriberApi.Web
 dotnet run
 ```
 
