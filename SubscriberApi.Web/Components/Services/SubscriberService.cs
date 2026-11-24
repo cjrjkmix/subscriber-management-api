@@ -1,9 +1,8 @@
-﻿using SubscriberApi.Components.DTOs;
-using SubscriberApi.Components.Entities;
-using SubscriberApi.Components.Exceptions;
-using SubscriberApi.Web.Components.Services;
+﻿using SubscriberApi.Web.Components.DTOs;
+using SubscriberApi.Web.Components.Entities;
+using SubscriberApi.Web.Components.Exceptions;
 
-namespace SubscriberApi.Components.Services
+namespace SubscriberApi.Web.Components.Services
 {
     public class SubscriberService : ISubscriberService
     {

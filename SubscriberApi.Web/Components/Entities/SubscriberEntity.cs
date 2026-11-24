@@ -1,4 +1,4 @@
-﻿namespace SubscriberApi.Components.Entities
+﻿namespace SubscriberApi.Web.Components.Entities
 {
     public class SubscriberEntity
     {

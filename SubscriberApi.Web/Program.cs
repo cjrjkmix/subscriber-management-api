@@ -1,8 +1,7 @@
-using SubscriberApi.Components.ExceptionHandling;
-using SubscriberApi.Components.Middlewares;
-using SubscriberApi.Components.Services;
 using Serilog;
 using SubscriberApi.Web.Components.Services;
+using SubscriberApi.Web.Components.ExceptionHandling;
+using SubscriberApi.Web.Components.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 

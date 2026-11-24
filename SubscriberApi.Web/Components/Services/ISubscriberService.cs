@@ -1,4 +1,4 @@
-﻿using SubscriberApi.Components.DTOs;
+﻿using SubscriberApi.Web.Components.DTOs;
 
 namespace SubscriberApi.Web.Components.Services
 {

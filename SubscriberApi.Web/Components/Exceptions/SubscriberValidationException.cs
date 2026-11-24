@@ -1,4 +1,4 @@
-﻿namespace SubscriberApi.Components.Exceptions
+﻿namespace SubscriberApi.Web.Components.Exceptions
 {
     public class SubscriberValidationException : Exception, IClientSafeException
     {

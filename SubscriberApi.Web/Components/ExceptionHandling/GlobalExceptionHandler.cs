@@ -1,8 +1,8 @@
-﻿using SubscriberApi.Components.Exceptions;
-using Microsoft.AspNetCore.Diagnostics;
+﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using SubscriberApi.Web.Components.Exceptions;
 
-namespace SubscriberApi.Components.ExceptionHandling
+namespace SubscriberApi.Web.Components.ExceptionHandling
 {
     public class GlobalExceptionHandler : IExceptionHandler
     {

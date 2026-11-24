@@ -1,8 +1,8 @@
-﻿using SubscriberApi.Components.DTOs;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using SubscriberApi.Web.Components.Services;
+using SubscriberApi.Web.Components.DTOs;
 
-namespace SubscriberApi.Components.Controllers
+namespace SubscriberApi.Web.Components.Controllers
 {
     [ApiController]
     [Route("[controller]")]
