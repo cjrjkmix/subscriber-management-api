@@ -53,7 +53,7 @@ docker run -d --name sub-api -p 5000:8080 subscriber-api:dev
 - .NET 10 / ASP.NET Core
 - Serilog (Console + File sinks)
 - Swashbuckle (Swagger UI)
-- Docker (single-stage build)
+- Docker (multi-stage build)
 
 ## Project structure
 
