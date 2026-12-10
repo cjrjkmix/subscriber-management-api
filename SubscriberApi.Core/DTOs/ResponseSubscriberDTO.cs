@@ -1,4 +1,4 @@
-﻿namespace SubscriberApi.Web.Components.DTOs
+﻿namespace SubscriberApi.Core.DTOs
 {
     public class ResponseSubscriberDTO
     {

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using SubscriberApi.Web.Components.Exceptions;
+using SubscriberApi.Core.Exceptions;
 
 namespace SubscriberApi.Web.Components.ExceptionHandling
 {

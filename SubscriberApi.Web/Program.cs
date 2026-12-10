@@ -1,5 +1,5 @@
 using Serilog;
-using SubscriberApi.Web.Components.Services;
+using SubscriberApi.Core.Services;
 using SubscriberApi.Web.Components.ExceptionHandling;
 using SubscriberApi.Web.Components.Middlewares;
 

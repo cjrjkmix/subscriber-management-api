@@ -1,8 +1,9 @@
-﻿using SubscriberApi.Web.Components.DTOs;
-using SubscriberApi.Web.Components.Entities;
-using SubscriberApi.Web.Components.Exceptions;
+﻿using Microsoft.Extensions.Logging;
+using SubscriberApi.Core.DTOs;
+using SubscriberApi.Core.Entities;
+using SubscriberApi.Core.Exceptions;
 
-namespace SubscriberApi.Web.Components.Services
+namespace SubscriberApi.Core.Services
 {
     public class SubscriberService : ISubscriberService
     {

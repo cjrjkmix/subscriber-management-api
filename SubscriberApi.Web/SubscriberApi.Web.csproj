@@ -15,4 +15,9 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SubscriberApi.Core\SubscriberApi.Core.csproj" />
+    <ProjectReference Include="..\SubscriberApi.Data\SubscriberApi.Data.csproj" />
+  </ItemGroup>
+
 </Project>

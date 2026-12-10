@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SubscriberApi.Web.Components.Services;
-using SubscriberApi.Web.Components.DTOs;
+using SubscriberApi.Core.Services;
+using SubscriberApi.Core.DTOs;
 
 namespace SubscriberApi.Web.Components.Controllers
 {

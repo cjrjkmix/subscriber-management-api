@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace SubscriberApi.Web.Components.DTOs
+namespace SubscriberApi.Core.DTOs
 {
-    public class UpdateSubscriberDTO
+    public class CreateSubscriberDTO
     {
         [Required(ErrorMessage = "Name is a requiered field")]
         [StringLength(100, MinimumLength = 1)]

@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="SubscriberApi.Core/SubscriberApi.Core.csproj" Id="a159112f-51f2-45ce-9a4d-77a0c0a8371b" />
+  <Project Path="SubscriberApi.Data/SubscriberApi.Data.csproj" Id="a4123e92-5f12-4d5a-b614-9f93795a7c4e" />
   <Project Path="SubscriberApi.Web/SubscriberApi.Web.csproj" />
 </Solution>

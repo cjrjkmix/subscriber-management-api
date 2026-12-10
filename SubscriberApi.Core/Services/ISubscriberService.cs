@@ -1,6 +1,6 @@
-﻿using SubscriberApi.Web.Components.DTOs;
+﻿using SubscriberApi.Core.DTOs;
 
-namespace SubscriberApi.Web.Components.Services
+namespace SubscriberApi.Core.Services
 {
     public interface ISubscriberService
     {

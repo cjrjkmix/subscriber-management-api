@@ -1,4 +1,4 @@
-﻿namespace SubscriberApi.Web.Components.Exceptions
+﻿namespace SubscriberApi.Core.Exceptions
 {
     public class NotFoundException : Exception, IClientSafeException
     {
