@@ -16,8 +16,8 @@ Built on a layered architecture with clear separation of concerns: HTTP layer, b
 
 ```bash
 git clone https://github.com/cjrjkmix/subscriber-management-api.git
-cd subscriber-management-api/SubscriberApi.Web
-dotnet run
+cd subscriber-management-api
+dotnet run --project SubscriberApi.Web
 ```
 
 ## Running with Docker
