@@ -1,8 +1,12 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
+COPY ["SubscriberApi.slnx", "."]
 COPY ["SubscriberApi.Web/SubscriberApi.Web.csproj", "SubscriberApi.Web/"]
-RUN dotnet restore "SubscriberApi.Web/SubscriberApi.Web.csproj"
+COPY ["SubscriberApi.Data/SubscriberApi.Data.csproj", "SubscriberApi.Data/"]
+COPY ["SubscriberApi.Core/SubscriberApi.Core.csproj", "SubscriberApi.Core/"]
+
+RUN dotnet restore "SubscriberApi.slnx"
 
 COPY . .
 RUN dotnet publish "SubscriberApi.Web/SubscriberApi.Web.csproj" \
