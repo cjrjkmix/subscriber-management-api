@@ -8,6 +8,10 @@ Project goal: to develop basic backend development practices.
 
 Built on a layered architecture with clear separation of concerns: HTTP layer, business logic and data models.
 
+> **Status**: the CRUD endpoints currently use in-memory store. The EFCore +
+> PostgreSQL persistence layer is wired and being built; the API checks the
+> database connection at startup.
+
 ## Getting started
 
 **Prerequisites:**
@@ -19,6 +23,35 @@ git clone https://github.com/cjrjkmix/subscriber-management-api.git
 cd subscriber-management-api
 dotnet run --project SubscriberApi.Web
 ```
+
+Without a configured database the app still runs, but the startup connection
+check logs a failture. To set up the database, see
+[Local database](#local-database-development).
+
+## Local database (development)
+
+1. Start PostgreSQL:
+   
+   ```bash
+   docker run -d --name subapi-dev \
+   -e POSTGRES_PASSWORD=***** \
+   -e POSTGRES_DB=***** \
+   -p ****:5432 \
+   -v subapi-data:/var/lib/postgresql \
+   postgres:18
+   ```
+
+2. Set the connection string via user-secrets (run from "SubscriberApi.Web"):
+
+   ```bash
+   docker user-secrets init
+   docker user-secrets set \
+   "ConnectionStrings:SubApiDbConnection" "Host=localhost;Port=5435;Database=*****;Username=postgres;Password=*****"
+   ```
+
+User secrets are stored in your user profile, outside the repository, and are
+never commited. Port, database name and password must match between the
+container and the connection string.
 
 ## Running with Docker
 
@@ -51,21 +84,28 @@ docker run -d --name sub-api -p 5000:8080 subscriber-api:dev
 ## Tech stack
 
 - .NET 10 / ASP.NET Core
+- EF Core + PostgreSQL (Npgsql)
 - Serilog (Console + File sinks)
 - Swashbuckle (Swagger UI)
 - Docker (multi-stage build)
 
 ## Project structure
 
- - **Controllers** — handle HTTP requests and responses.
- - **Services** — contain business logic.
- - **DTOs** — define data contracts for API requests and responses.
- - **Entities** — represent the application data models.
+- **SubscriberApi.Web**:
+	- Composition root (`Program.cs`)
+	- **Controllers** — handle HTTP requests and responses.
+	- **ExceptionHandling** — centralized exception handling.
+	- **Middlewares** — custom HTTP request pipeline components.
 
-Supporting components:
- - **Exceptions** — custom exception types.
- - **ExceptionHandling** — centralized exception handling.
- - **Middlewares** — custom HTTP request pipeline components.
+- **SubscriberApi.Core**:
+	- **Services** — contain business logic.
+	- **DTOs** — define data contracts for API requests and responses.
+	- **Entities** — represent the application data models.
+	- **Exceptions** — custom exception types.
+
+- **SubscriberApi.Data**:
+	- EF Core persistence: `DbContext` and provider registration
+
 
 ## License
 
