@@ -25,7 +25,7 @@ dotnet run --project SubscriberApi.Web
 ```
 
 Without a configured database the app still runs, but the startup connection
-check logs a failture. To set up the database, see
+check logs a failure. To set up the database, see
 [Local database](#local-database-development).
 
 ## Local database (development)
@@ -44,13 +44,13 @@ check logs a failture. To set up the database, see
 2. Set the connection string via user-secrets (run from "SubscriberApi.Web"):
 
    ```bash
-   docker user-secrets init
-   docker user-secrets set \
+   dotnet user-secrets init
+   dotnet user-secrets set \
    "ConnectionStrings:SubApiDbConnection" "Host=localhost;Port=5435;Database=*****;Username=postgres;Password=*****"
    ```
 
 User secrets are stored in your user profile, outside the repository, and are
-never commited. Port, database name and password must match between the
+never committed. Port, database name and password must match between the
 container and the connection string.
 
 ## Running with Docker
