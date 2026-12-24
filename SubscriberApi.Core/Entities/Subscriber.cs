@@ -1,6 +1,6 @@
 ﻿namespace SubscriberApi.Core.Entities
 {
-    public class SubscriberEntity
+    public class Subscriber
     {
         public Guid Id { get; set; }
         public required string Name { get; set; }

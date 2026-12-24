@@ -8,7 +8,7 @@ namespace SubscriberApi.Core.Services
     public class SubscriberService : ISubscriberService
     {
         // Эта коллекция - заглушка вместо БД контекста
-        private readonly List<SubscriberEntity> subscribers = new();
+        private readonly List<Subscriber> subscribers = new();
         private readonly ILogger<SubscriberService> _logger;
 
         public SubscriberService(ILogger<SubscriberService> logger)
@@ -28,7 +28,7 @@ namespace SubscriberApi.Core.Services
 
             Guid subscriberId = Guid.NewGuid();
 
-            var entity = new SubscriberEntity()
+            var entity = new Subscriber()
             {
                 Id = subscriberId,
                 Name = dto.Name,
@@ -107,7 +107,7 @@ namespace SubscriberApi.Core.Services
             return MapToDto(entity);
         }
 
-        private ResponseSubscriberDTO MapToDto(SubscriberEntity entity)
+        private ResponseSubscriberDTO MapToDto(Subscriber entity)
         {
             return new ResponseSubscriberDTO
             {
